@@ -1,6 +1,6 @@
 # Fluxion Docs
 
-Fluxion Docs is a documentation site built with Next.js and Nextra.
+Fluxion design system documentation, synced from Figma and built with Next.js and Nextra for scalable, consistent product development.
 
 ## Local development
 
