@@ -1,0 +1,56 @@
+# Fluxion Colors
+
+import { ColorTokenSection } from './components/color-token-section'
+
+Fluxion color documentation is derived from `fluxion-token-map.json`.
+
+Figma is the source of truth for token names and values. The canonical names documented here are a mapping layer for documentation and implementation alignment; they do not replace the original Figma names.
+
+This document intentionally excludes legacy collections and excludes `Mode V2/custom/*`.
+
+<nav className="color-token-jump-nav" aria-label="Color token sections">
+  <a href="#primitive-colors">Primitive</a>
+  <a href="#semantic-colors">Semantic</a>
+  <a href="#semantic-light">Semantic Light</a>
+  <a href="#semantic-dark">Semantic Dark</a>
+  <a href="#mode-light">Mode Light</a>
+  <a href="#mode-dark">Mode Dark</a>
+</nav>
+
+## Primitive colors
+
+Primitive colors come from `TailwindCSS V2` and represent the base palette.
+
+<ColorTokenSection section="primitives" />
+
+## Semantic colors
+
+Semantic colors come from `Theme V2` and describe product meaning such as background, foreground, brand, status, card, sidebar, and chart roles.
+
+### Semantic light
+
+Light semantic tokens expose the light-theme semantic roles as they are defined in Figma.
+
+<ColorTokenSection section="semantic-light" />
+
+### Semantic dark
+
+Dark semantic tokens expose the dark-theme semantic roles as they are defined in Figma.
+
+<ColorTokenSection section="semantic-dark" />
+
+## Mode-resolved colors
+
+Mode-resolved colors come from `Mode V2` and map semantic roles into explicit `light` and `dark` outputs.
+
+### Mode light
+
+These are the resolved light-mode tokens exposed for direct product usage.
+
+<ColorTokenSection section="modes-light" />
+
+### Mode dark
+
+These are the resolved dark-mode tokens exposed for direct product usage.
+
+<ColorTokenSection section="modes-dark" />
