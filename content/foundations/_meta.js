@@ -1,4 +1,7 @@
 export default {
   index: 'Overview',
-  colors: 'Colors'
+  colors: 'Colors',
+  spacing: 'Spacing',
+  typography: 'Typography',
+  radius: 'Radius'
 }

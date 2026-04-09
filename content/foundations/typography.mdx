@@ -1,0 +1,55 @@
+---
+title: Typography
+description: Fluxion typography tokens sourced from Figma.
+---
+
+import {
+  TypographyFamilySection,
+  TypographyPresetSection,
+  TypographyScaleSection,
+  TypographyWeightSection
+} from '../../components/foundation-token-sections'
+
+# Fluxion Typography
+
+Fluxion typography documentation is derived from the canonical token map and resolved against Figma values.
+
+This page separates semantic typography tokens from product-facing heading presets so the system stays readable and implementation-oriented.
+
+<nav className="foundation-jump-nav" aria-label="Typography sections">
+  <a href="#font-families">Families</a>
+  <a href="#font-weights">Weights</a>
+  <a href="#type-scale">Type scale</a>
+  <a href="#desktop-heading-presets">Desktop headings</a>
+  <a href="#mobile-heading-presets">Mobile headings</a>
+</nav>
+
+## Font families
+
+Semantic font families come from `Theme V2` and define the base type families used in Fluxion.
+
+<TypographyFamilySection />
+
+## Font weights
+
+Semantic font weights come from `Theme V2` and define the standard weight scale for implementation.
+
+<TypographyWeightSection />
+
+## Type scale
+
+The semantic type scale comes from `Theme V2` and documents the default text sizes and line heights.
+
+<TypographyScaleSection />
+
+## Custom heading presets
+
+Heading presets come from `Custom V2` and represent viewport-specific combinations built from the semantic typography scale.
+
+### Desktop heading presets
+
+<TypographyPresetSection section="desktopHeadings" />
+
+### Mobile heading presets
+
+<TypographyPresetSection section="mobileHeadings" />

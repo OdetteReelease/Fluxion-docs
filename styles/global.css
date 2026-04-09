@@ -660,6 +660,160 @@ body::selection {
   background: rgba(244, 250, 246, 0.86);
 }
 
+.foundation-jump-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+  margin: 1.5rem 0 2rem;
+}
+
+.foundation-jump-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.35rem;
+  padding: 0 0.8rem;
+  border: 1px solid rgba(189, 217, 203, 0.84);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.78);
+  color: var(--fluxion-brand-900);
+  font-size: 0.84rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.foundation-jump-nav a:hover {
+  background: rgba(234, 251, 245, 0.94);
+}
+
+.foundation-token-list,
+.typography-family-grid,
+.typography-scale-grid,
+.typography-preset-grid {
+  display: grid;
+  gap: 0.9rem;
+}
+
+.foundation-token-row {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 1.1rem;
+  border: 1px solid rgba(189, 217, 203, 0.72);
+  border-radius: 1.1rem;
+  background: rgba(255, 255, 255, 0.86);
+  box-shadow: 0 10px 24px rgba(23, 65, 46, 0.05);
+}
+
+.foundation-token-meta {
+  display: grid;
+  min-width: 0;
+  gap: 0.35rem;
+}
+
+.foundation-token-name {
+  overflow-wrap: anywhere;
+  color: var(--fluxion-brand-900);
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.foundation-token-figma {
+  color: var(--fluxion-muted);
+  font-size: 0.84rem;
+}
+
+.foundation-token-value {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.25rem;
+  padding: 0.25rem 0.7rem;
+  border: 1px solid rgba(189, 217, 203, 0.84);
+  border-radius: 999px;
+  background: rgba(244, 250, 246, 0.92);
+  color: var(--fluxion-brand-900);
+  font-size: 0.82rem;
+  white-space: nowrap;
+}
+
+.spacing-token-preview-shell,
+.radius-token-preview-shell,
+.typography-weight-preview {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 8rem;
+}
+
+.spacing-token-preview-bar {
+  display: inline-block;
+  height: 0.8rem;
+  min-width: 2px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, var(--fluxion-brand-300), var(--fluxion-brand-700));
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.24);
+}
+
+.radius-token-preview-card {
+  display: inline-block;
+  width: 4.2rem;
+  height: 4.2rem;
+  border: 1px solid rgba(189, 217, 203, 0.92);
+  background:
+    linear-gradient(135deg, rgba(234, 251, 245, 0.92), rgba(219, 248, 237, 0.86));
+}
+
+.typography-weight-preview {
+  justify-content: flex-start;
+  color: var(--fluxion-brand-900);
+  font-size: 1rem;
+  line-height: 1.3;
+}
+
+.typography-family-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.typography-family-card,
+.typography-scale-card,
+.typography-preset-card {
+  display: grid;
+  gap: 0.75rem;
+  padding: 1.2rem;
+  border: 1px solid rgba(189, 217, 203, 0.72);
+  border-radius: 1.1rem;
+  background: rgba(255, 255, 255, 0.84);
+  box-shadow: 0 10px 24px rgba(23, 65, 46, 0.05);
+}
+
+.typography-family-preview,
+.typography-scale-preview,
+.typography-preset-preview {
+  margin: 0;
+  color: var(--fluxion-brand-900);
+}
+
+.typography-family-preview {
+  font-size: 2rem;
+  line-height: 1.1;
+}
+
+.typography-scale-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.typography-scale-values,
+.typography-preset-values {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+
+.typography-preset-preview {
+  min-height: 4.2rem;
+}
+
 main a,
 article a,
 .docs-overview-card:hover {
@@ -769,6 +923,15 @@ article.nextra-body-typesetting-article {
     justify-content: flex-start;
   }
 
+  .foundation-token-row {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  .foundation-token-value {
+    grid-column: 2;
+    justify-self: flex-start;
+  }
+
   .color-token-row {
     grid-template-columns: auto minmax(0, 1fr);
   }
@@ -802,6 +965,27 @@ article.nextra-body-typesetting-article {
   .fluxion-page-actions {
     width: 100%;
     max-width: 22rem;
+  }
+
+  .foundation-jump-nav {
+    gap: 0.55rem;
+  }
+
+  .foundation-jump-nav a {
+    min-height: 2.2rem;
+    padding-inline: 0.72rem;
+    font-size: 0.8rem;
+  }
+
+  .spacing-token-preview-shell,
+  .radius-token-preview-shell,
+  .typography-weight-preview {
+    min-width: 5.5rem;
+  }
+
+  .typography-family-grid,
+  .typography-scale-grid {
+    grid-template-columns: 1fr;
   }
 
   .color-token-row {

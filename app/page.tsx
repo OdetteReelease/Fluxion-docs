@@ -32,10 +32,10 @@ export default function HomePage() {
         <aside className="home-panel" aria-label="Current docs status">
           <div className="home-panel-section">
             <span className="home-panel-label">Live now</span>
-            <h2>Foundations start with Colors</h2>
+            <h2>Foundations are now documented as a real system.</h2>
             <p>
-              Primitive, semantic and mode-resolved colors are already wired as
-              the first real documentation page.
+              Colors, spacing, typography and radius are now documented from
+              Figma and exposed as live foundations pages.
             </p>
           </div>
 
@@ -45,16 +45,16 @@ export default function HomePage() {
               <strong>Colors</strong>
             </div>
             <div className="home-mini-card">
-              <span>Next</span>
+              <span>Current</span>
               <strong>Spacing</strong>
             </div>
             <div className="home-mini-card">
-              <span>Next</span>
+              <span>Current</span>
               <strong>Typography</strong>
             </div>
             <div className="home-mini-card">
-              <span>Later</span>
-              <strong>Components</strong>
+              <span>Current</span>
+              <strong>Radius</strong>
             </div>
           </div>
         </aside>
@@ -63,22 +63,22 @@ export default function HomePage() {
       <section className="home-grid" aria-label="Documentation sections">
         <article className="home-card">
           <p className="home-card-kicker">Foundations</p>
-          <h2>Document the token system first</h2>
+          <h2>Foundation pages now cover the core token layers</h2>
           <p>
-            Foundations pages are the base layer for colors, spacing,
-            typography, radius and the component API that comes after.
+            Foundations now include colors, spacing, typography and radius as
+            the base layer for the component API that comes after.
           </p>
           <Link href="/foundations">Open foundations</Link>
         </article>
 
         <article className="home-card">
-          <p className="home-card-kicker">Colors</p>
-          <h2>Mapped from Fluxion token layers</h2>
+          <p className="home-card-kicker">Typography</p>
+          <h2>Semantic scale plus product-facing heading presets</h2>
           <p>
-            Colors already separate primitive palette, semantic roles and
-            mode-resolved outputs using the current token mapping.
+            Typography now documents families, weights, type scale and custom
+            desktop/mobile heading presets resolved from Figma.
           </p>
-          <Link href="/foundations/colors">Open colors</Link>
+          <Link href="/foundations/typography">Open typography</Link>
         </article>
 
         <article className="home-card">
@@ -86,7 +86,8 @@ export default function HomePage() {
           <h2>Figma first, docs second</h2>
           <p>
             Fluxion documentation should always reflect Figma naming and token
-            structure instead of becoming a parallel source of truth.
+            structure instead of becoming a parallel source of truth. Components
+            are the next logical layer to document.
           </p>
         </article>
       </section>

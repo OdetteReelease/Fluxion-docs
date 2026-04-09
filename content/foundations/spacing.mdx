@@ -1,0 +1,40 @@
+---
+title: Spacing
+description: Fluxion spacing tokens sourced from Figma.
+---
+
+import { SpacingTokenSection } from '../../components/foundation-token-sections'
+
+# Fluxion Spacing
+
+Fluxion spacing documentation is derived from the canonical token map and resolved against the Figma token source.
+
+Figma remains the source of truth for values. This page documents the primitive spacing scale and the product-facing layout spacing tokens used in Fluxion.
+
+<nav className="foundation-jump-nav" aria-label="Spacing sections">
+  <a href="#primitive-spacing">Primitive</a>
+  <a href="#desktop-layout-spacing">Desktop layout</a>
+  <a href="#mobile-layout-spacing">Mobile layout</a>
+</nav>
+
+## Primitive spacing
+
+Primitive spacing comes from `TailwindCSS V2` and acts as the base spacing scale for the system.
+
+<SpacingTokenSection section="primitive" />
+
+## Custom layout spacing
+
+Custom layout spacing comes from `Custom V2` and documents the product-facing spacing decisions built on top of the primitive scale.
+
+### Desktop layout spacing
+
+Desktop layout tokens define section spacing and container rhythm for large screens.
+
+<SpacingTokenSection section="desktop" />
+
+### Mobile layout spacing
+
+Mobile layout tokens define section spacing and container rhythm for compact screens.
+
+<SpacingTokenSection section="mobile" />
