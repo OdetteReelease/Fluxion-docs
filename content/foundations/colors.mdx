@@ -1,8 +1,68 @@
 ---
 title: Colors
-description: Fluxion color documentation sourced from Figma.
+description: Fluxion color tokens documented from tokens.json and resolved against Figma.
 ---
 
-import RootColorsPage from '../../colors.mdx'
+import { ColorDocSection, SourceOfTruthNotice } from '../../components/token-docs'
 
-<RootColorsPage />
+# Colors
+
+Fluxion color documentation turns the current color token system into a readable
+public contract without changing the original Figma variable names.
+
+This page documents primitive palette tokens, semantic color roles and
+mode-resolved outputs. It is intended to help designers understand intent and to
+help developers consume the same model through stable canonical paths.
+
+<SourceOfTruthNotice />
+
+## What this page documents
+
+- primitive colors from `TailwindCSS V2`
+- semantic colors from `Theme V2`
+- mode-resolved colors from `Mode V2`
+- visible pairing of `canonicalPath`, `figmaName` and `layer` for every token
+
+## How this page is organized
+
+- primitives are grouped as base neutrals and palette
+- semantic and mode-resolved colors are grouped by intent, not by raw dump
+- groups prioritize surfaces, text, borders, brand, status, charts and chips
+
+<nav className="foundation-jump-nav" aria-label="Color sections">
+  <a href="#primitive-colors">Primitive colors</a>
+  <a href="#semantic-colors-light">Semantic light</a>
+  <a href="#semantic-colors-dark">Semantic dark</a>
+  <a href="#mode-colors-light">Mode light</a>
+  <a href="#mode-colors-dark">Mode dark</a>
+</nav>
+
+## Primitive colors
+
+Primitive colors are the lowest-level palette exposed publicly by Fluxion.
+
+<ColorDocSection sectionId="primitive-colors" />
+
+## Semantic colors, light
+
+Semantic light tokens describe role and intent for the light theme.
+
+<ColorDocSection sectionId="semantic-light" />
+
+## Semantic colors, dark
+
+Semantic dark tokens preserve the same meaning while resolving to dark-safe values.
+
+<ColorDocSection sectionId="semantic-dark" />
+
+## Mode-resolved colors, light
+
+Mode light tokens expose the resolved values used for explicit light-mode consumption.
+
+<ColorDocSection sectionId="mode-light" />
+
+## Mode-resolved colors, dark
+
+Mode dark tokens expose the resolved values used for explicit dark-mode consumption.
+
+<ColorDocSection sectionId="mode-dark" />

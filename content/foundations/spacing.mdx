@@ -1,40 +1,52 @@
 ---
 title: Spacing
-description: Fluxion spacing tokens sourced from Figma.
+description: Fluxion spacing tokens documented from tokens.json and resolved against Figma.
 ---
 
-import { SpacingTokenSection } from '../../components/foundation-token-sections'
+import { MeasurementDocSection, SourceOfTruthNotice } from '../../components/token-docs'
 
-# Fluxion Spacing
+# Spacing
 
-Fluxion spacing documentation is derived from the canonical token map and resolved against the Figma token source.
+Fluxion spacing documentation describes the interval system behind layout rhythm,
+padding and section structure.
 
-Figma remains the source of truth for values. This page documents the primitive spacing scale and the product-facing layout spacing tokens used in Fluxion.
+This page combines primitive spacing values with the stable layout tokens that
+Fluxion exposes publicly for desktop and mobile product work.
+
+<SourceOfTruthNotice />
+
+## What this page documents
+
+- primitive spacing tokens promoted from `TailwindCSS V2`
+- product-facing layout tokens promoted from `Custom V2`
+- visual previews that make spacing steps legible at a glance
+
+## How this page is organized
+
+- primitive spacing documents the raw scale
+- desktop layout spacing documents stable product spacing decisions for large viewports
+- mobile layout spacing documents the equivalent compact-layout decisions
 
 <nav className="foundation-jump-nav" aria-label="Spacing sections">
-  <a href="#primitive-spacing">Primitive</a>
-  <a href="#desktop-layout-spacing">Desktop layout</a>
-  <a href="#mobile-layout-spacing">Mobile layout</a>
+  <a href="#primitive-spacing">Primitive spacing</a>
+  <a href="#desktop-layout-spacing">Desktop layout spacing</a>
+  <a href="#mobile-layout-spacing">Mobile layout spacing</a>
 </nav>
 
 ## Primitive spacing
 
-Primitive spacing comes from `TailwindCSS V2` and acts as the base spacing scale for the system.
+Primitive spacing defines the raw interval scale available to the system.
 
-<SpacingTokenSection section="primitive" />
+<MeasurementDocSection sectionId="primitive-spacing" />
 
-## Custom layout spacing
+## Desktop layout spacing
 
-Custom layout spacing comes from `Custom V2` and documents the product-facing spacing decisions built on top of the primitive scale.
+Desktop layout spacing translates the primitive scale into stable product-facing desktop rhythm.
 
-### Desktop layout spacing
+<MeasurementDocSection sectionId="desktop-layout-spacing" />
 
-Desktop layout tokens define section spacing and container rhythm for large screens.
+## Mobile layout spacing
 
-<SpacingTokenSection section="desktop" />
+Mobile layout spacing adapts the same layout decisions for compact viewports.
 
-### Mobile layout spacing
-
-Mobile layout tokens define section spacing and container rhythm for compact screens.
-
-<SpacingTokenSection section="mobile" />
+<MeasurementDocSection sectionId="mobile-layout-spacing" />

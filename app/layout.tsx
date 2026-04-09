@@ -38,7 +38,7 @@ function SiteNavLinks() {
             <Link href="/foundations">Foundations</Link>
           </li>
           <li>
-            <Link href="/foundations/colors">Colors</Link>
+            <Link href="/components">Components</Link>
           </li>
         </ul>
       </nav>
@@ -73,7 +73,7 @@ export default async function RootLayout({
           }
           footer={<SiteFooter />}
           pageMap={await getPageMap()}
-          docsRepositoryBase="https://github.com/reeleaseodette/Fluxion"
+          docsRepositoryBase="https://github.com/OdetteReelease/Fluxion-docs"
           feedback={{ content: null }}
           editLink={null}
           copyPageButton={false}

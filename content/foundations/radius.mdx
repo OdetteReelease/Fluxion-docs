@@ -1,29 +1,44 @@
 ---
 title: Radius
-description: Fluxion radius tokens sourced from Figma.
+description: Fluxion radius tokens documented from tokens.json and resolved against Figma.
 ---
 
-import { RadiusTokenSection } from '../../components/foundation-token-sections'
+import { RadiusDocSection, SourceOfTruthNotice } from '../../components/token-docs'
 
-# Fluxion Radius
+# Radius
 
-Fluxion radius documentation is derived from the canonical token map and resolved against Figma values.
+Fluxion radius documentation defines how rounding is exposed publicly across the
+system.
 
-This page separates the primitive radius scale from the semantic radius layer used across the system.
+This page separates the primitive rounding scale from the semantic radius layer
+that teams should prefer when building product surfaces and future components.
+
+<SourceOfTruthNotice />
+
+## What this page documents
+
+- primitive radius tokens promoted from `TailwindCSS V2`
+- semantic radius tokens promoted from `Theme V2`
+- visual previews to compare rounding steps quickly
+
+## How this page is organized
+
+- primitive radius documents the raw scale
+- semantic radius documents the public rounding layer used by the system
 
 <nav className="foundation-jump-nav" aria-label="Radius sections">
-  <a href="#primitive-radius">Primitive</a>
-  <a href="#semantic-radius">Semantic</a>
+  <a href="#primitive-radius">Primitive radius</a>
+  <a href="#semantic-radius">Semantic radius</a>
 </nav>
 
 ## Primitive radius
 
-Primitive radius comes from `TailwindCSS V2` and documents the raw rounding scale.
+Primitive radius defines the low-level corner scale, from none to fully rounded.
 
-<RadiusTokenSection section="primitive" />
+<RadiusDocSection sectionId="primitive-radius" />
 
 ## Semantic radius
 
-Semantic radius comes from `Theme V2` and documents the public rounding layer used by Fluxion components and layouts.
+Semantic radius defines the named rounding contract that should be preferred in product work.
 
-<RadiusTokenSection section="semantic" />
+<RadiusDocSection sectionId="semantic-radius" />

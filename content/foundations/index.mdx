@@ -1,40 +1,59 @@
 ---
 title: Foundations
-description: Core Fluxion design foundations.
+description: Core Fluxion foundations documented from Figma.
 ---
+
+import { SourceOfTruthNotice } from '../../components/token-docs'
 
 # Foundations
 
-Fluxion foundations are documented from Figma and organized as MDX pages.
+Fluxion foundations document the token layers that define the public system
+contract today: colors, spacing, radius and typography.
+
+These pages are built from `tokens.json`, resolved against the Figma variable
+source, and organized so designers and developers can read the system through the
+same structure.
+
+<SourceOfTruthNotice />
+
+## What foundations cover
+
+- primitives: raw values and scales promoted from `TailwindCSS V2`
+- semantic: intent-driven tokens promoted from `Theme V2`
+- modes: explicit light and dark outputs promoted from `Mode V2`
+- custom: stable product-facing decisions promoted from `Custom V2`
+
+## Documentation map
 
 <div className="docs-overview-grid">
   <a className="docs-overview-card" href="/foundations/colors">
-    <span>Live now</span>
+    <span>Foundations</span>
     <strong>Colors</strong>
-    <p>Primitive, semantic and mode-resolved colors documented from Figma.</p>
+    <p>Primitive palette, semantic roles and mode-resolved outputs.</p>
   </a>
 
   <a className="docs-overview-card" href="/foundations/spacing">
-    <span>Live now</span>
+    <span>Foundations</span>
     <strong>Spacing</strong>
-    <p>Primitive spacing plus desktop and mobile layout spacing from Fluxion.</p>
-  </a>
-
-  <a className="docs-overview-card" href="/foundations/typography">
-    <span>Live now</span>
-    <strong>Typography</strong>
-    <p>Families, weights, semantic scale and viewport-specific heading presets.</p>
+    <p>Primitive intervals plus desktop and mobile layout spacing.</p>
   </a>
 
   <a className="docs-overview-card" href="/foundations/radius">
-    <span>Live now</span>
+    <span>Foundations</span>
     <strong>Radius</strong>
-    <p>Primitive radius and semantic rounding tokens documented from Figma.</p>
+    <p>Primitive radius scale and semantic rounding tokens.</p>
+  </a>
+
+  <a className="docs-overview-card" href="/foundations/typography">
+    <span>Foundations</span>
+    <strong>Typography</strong>
+    <p>Font families, weights, scale and heading presets.</p>
   </a>
 </div>
 
-## Principles
+## Editorial principles
 
-- Figma stays the source of truth.
-- Documentation mirrors the canonical mapping layer.
-- Legacy collections are not promoted into the public docs surface.
+- Figma remains the source of truth for naming, values and structure.
+- Documentation uses `canonicalPath` as the public contract without hiding `figmaName`.
+- Legacy collections are excluded from the public docs surface.
+- `Mode V2/custom/*` is excluded from Fluxion public documentation.
