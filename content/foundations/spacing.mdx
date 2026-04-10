@@ -1,0 +1,74 @@
+---
+title: Spacing
+description: Fluxion spacing tokens documented from tokens.json and resolved against Figma.
+---
+
+import {
+  GuidanceGrid,
+  MeasurementDocSection,
+  SourceOfTruthNotice,
+  SpacingDocStatGrid
+} from '../../components/token-docs'
+
+# Spacing
+
+Fluxion spacing documentation describes the interval system behind layout rhythm,
+padding and section structure.
+
+This page combines primitive spacing values with the stable layout tokens that
+Fluxion exposes publicly for desktop and mobile product work.
+
+<SourceOfTruthNotice />
+
+## Scope snapshot
+
+<SpacingDocStatGrid />
+
+## Consumption guidance
+
+<GuidanceGrid
+  items={[
+    {
+      title: 'Use primitive spacing to understand the base scale',
+      body: 'Primitive spacing is the reference scale behind the system. It explains available intervals, but product-facing layout decisions should not stop at the primitive layer.'
+    },
+    {
+      title: 'Use custom layout tokens for page rhythm',
+      body: 'Desktop and mobile layout tokens are the public spacing decisions that should guide container padding, section rhythm and title spacing.'
+    },
+    {
+      title: 'Keep viewport-specific spacing separate',
+      body: 'Desktop and mobile spacing are documented independently because they solve different layout conditions. Avoid treating them as interchangeable.'
+    }
+  ]}
+/>
+
+## How this page is organized
+
+- primitive spacing documents the raw scale
+- desktop layout spacing documents stable product spacing decisions for large viewports
+- mobile layout spacing documents the equivalent compact-layout decisions
+
+<nav className="foundation-jump-nav" aria-label="Spacing sections">
+  <a href="#primitive-spacing">Primitive spacing</a>
+  <a href="#desktop-layout-spacing">Desktop layout spacing</a>
+  <a href="#mobile-layout-spacing">Mobile layout spacing</a>
+</nav>
+
+## Primitive spacing
+
+Primitive spacing defines the raw interval scale available to the system.
+
+<MeasurementDocSection sectionId="primitive-spacing" />
+
+## Desktop layout spacing
+
+Desktop layout spacing translates the primitive scale into stable product-facing desktop rhythm.
+
+<MeasurementDocSection sectionId="desktop-layout-spacing" />
+
+## Mobile layout spacing
+
+Mobile layout spacing adapts the same layout decisions for compact viewports.
+
+<MeasurementDocSection sectionId="mobile-layout-spacing" />

@@ -1,40 +1,78 @@
 ---
 title: Foundations
-description: Core Fluxion design foundations.
+description: Core Fluxion foundations documented from Figma.
 ---
+
+import { GuidanceGrid, SourceOfTruthNotice } from '../../components/token-docs'
 
 # Foundations
 
-Fluxion foundations are documented from Figma and organized as MDX pages.
+Fluxion foundations document the token layers that define the public system
+contract today: colors, spacing, radius and typography.
+
+These pages are built from `tokens.json`, resolved against the Figma variable
+source, and organized so designers and developers can read the system through the
+same structure.
+
+<SourceOfTruthNotice />
+
+## How to read Foundations
+
+<GuidanceGrid
+  items={[
+    {
+      title: 'Start with the right layer',
+      body: 'Read primitives as the raw scale, semantic tokens as intent, modes as explicit theme outputs and custom tokens as stable product-facing decisions.'
+    },
+    {
+      title: 'Use canonicalPath publicly',
+      body: 'canonicalPath is the public reference used in documentation and code-facing material, but it should always stay paired with figmaName for traceability.'
+    },
+    {
+      title: 'Treat Foundations as the base contract',
+      body: 'Colors, spacing, radius and typography define the shared token model that future component pages will build on.'
+    }
+  ]}
+/>
+
+## What foundations cover
+
+- primitives: raw values and scales promoted from `TailwindCSS V2`
+- semantic: intent-driven tokens promoted from `Theme V2`
+- modes: explicit light and dark outputs promoted from `Mode V2`
+- custom: stable product-facing decisions promoted from `Custom V2`
+
+## Documentation map
 
 <div className="docs-overview-grid">
   <a className="docs-overview-card" href="/foundations/colors">
-    <span>Live now</span>
+    <span>Foundations</span>
     <strong>Colors</strong>
-    <p>Primitive, semantic and mode-resolved colors documented from Figma.</p>
+    <p>Primitive palette, semantic roles and mode-resolved outputs.</p>
   </a>
 
-  <div className="docs-overview-card docs-overview-card-muted">
-    <span>Next</span>
+  <a className="docs-overview-card" href="/foundations/spacing">
+    <span>Foundations</span>
     <strong>Spacing</strong>
-    <p>Spacing tokens and their canonical documentation layer.</p>
-  </div>
+    <p>Primitive intervals plus desktop and mobile layout spacing.</p>
+  </a>
 
-  <div className="docs-overview-card docs-overview-card-muted">
-    <span>Next</span>
+  <a className="docs-overview-card" href="/foundations/radius">
+    <span>Foundations</span>
+    <strong>Radius</strong>
+    <p>Primitive radius scale and semantic rounding tokens.</p>
+  </a>
+
+  <a className="docs-overview-card" href="/foundations/typography">
+    <span>Foundations</span>
     <strong>Typography</strong>
-    <p>Type scales, line heights, families and product-specific presets.</p>
-  </div>
-
-  <div className="docs-overview-card docs-overview-card-muted">
-    <span>Later</span>
-    <strong>Radius and Components</strong>
-    <p>Foundations first, then reusable component documentation.</p>
-  </div>
+    <p>Font families, weights, scale and heading presets.</p>
+  </a>
 </div>
 
-## Principles
+## Editorial principles
 
-- Figma stays the source of truth.
-- Documentation mirrors the canonical mapping layer.
-- Legacy collections are not promoted into the public docs surface.
+- Figma remains the source of truth for naming, values and structure.
+- Documentation uses `canonicalPath` as the public contract without hiding `figmaName`.
+- Legacy collections are excluded from the public docs surface.
+- `Mode V2/custom/*` is excluded from Fluxion public documentation.

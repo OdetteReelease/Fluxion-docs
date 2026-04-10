@@ -1,0 +1,66 @@
+---
+title: Radius
+description: Fluxion radius tokens documented from tokens.json and resolved against Figma.
+---
+
+import {
+  GuidanceGrid,
+  RadiusDocSection,
+  RadiusDocStatGrid,
+  SourceOfTruthNotice
+} from '../../components/token-docs'
+
+# Radius
+
+Fluxion radius documentation defines how rounding is exposed publicly across the
+system.
+
+This page separates the primitive rounding scale from the semantic radius layer
+that teams should prefer when building product surfaces and future components.
+
+<SourceOfTruthNotice />
+
+## Scope snapshot
+
+<RadiusDocStatGrid />
+
+## Consumption guidance
+
+<GuidanceGrid
+  items={[
+    {
+      title: 'Use semantic radius in product work',
+      body: 'Semantic radius should be the default public contract for components and surfaces. It keeps rounding choices consistent across the system.'
+    },
+    {
+      title: 'Use primitives to understand the scale',
+      body: 'Primitive radius values are useful as the underlying scale, but they should not become the first choice in day-to-day product decisions.'
+    },
+    {
+      title: 'Keep rounding intentional',
+      body: 'Radius should reinforce system consistency. Reusing the documented radius roles is usually better than introducing ad hoc rounding values.'
+    }
+  ]}
+/>
+
+## How this page is organized
+
+- primitive radius documents the raw scale
+- semantic radius documents the public rounding layer used by the system
+
+<nav className="foundation-jump-nav" aria-label="Radius sections">
+  <a href="#primitive-radius">Primitive radius</a>
+  <a href="#semantic-radius">Semantic radius</a>
+</nav>
+
+## Primitive radius
+
+Primitive radius defines the low-level corner scale, from none to fully rounded.
+
+<RadiusDocSection sectionId="primitive-radius" />
+
+## Semantic radius
+
+Semantic radius defines the named rounding contract that should be preferred in product work.
+
+<RadiusDocSection sectionId="semantic-radius" />

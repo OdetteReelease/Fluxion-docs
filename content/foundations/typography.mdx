@@ -1,0 +1,92 @@
+---
+title: Typography
+description: Fluxion typography tokens documented from tokens.json and resolved against Figma.
+---
+
+import {
+  GuidanceGrid,
+  SourceOfTruthNotice,
+  TypographyDocStatGrid,
+  TypographyFamiliesSection,
+  TypographyPresetSection,
+  TypographyScaleSection,
+  TypographyWeightsSection
+} from '../../components/token-docs'
+
+# Typography
+
+Fluxion typography documentation defines the public type system used across the
+design system.
+
+This page documents semantic families, semantic weights, the semantic type scale
+and the stable desktop and mobile heading presets that Fluxion exposes from Figma.
+
+<SourceOfTruthNotice />
+
+## Scope snapshot
+
+<TypographyDocStatGrid />
+
+## Consumption guidance
+
+<GuidanceGrid
+  items={[
+    {
+      title: 'Use families and weights as the semantic base',
+      body: 'Font family and weight tokens define the approved typographic building blocks for Fluxion. They should be treated as system primitives for text styling.'
+    },
+    {
+      title: 'Use the scale for text styles',
+      body: 'The semantic type scale is the default relationship between font size and line height. Use it to build body text and supporting text consistently.'
+    },
+    {
+      title: 'Use presets for designed heading compositions',
+      body: 'Desktop and mobile heading presets capture stable product-facing combinations that should be reused when the design requires that specific heading behavior.'
+    }
+  ]}
+/>
+
+## How this page is organized
+
+- families define which fonts are available to the system
+- weights define the approved weight scale
+- scale defines default font size and line height pairings
+- presets define stable heading combinations for desktop and mobile
+
+<nav className="foundation-jump-nav" aria-label="Typography sections">
+  <a href="#font-families">Font families</a>
+  <a href="#font-weights">Font weights</a>
+  <a href="#type-scale">Type scale</a>
+  <a href="#desktop-heading-presets">Desktop presets</a>
+  <a href="#mobile-heading-presets">Mobile presets</a>
+</nav>
+
+## Font families
+
+Font family tokens define the approved type families available to Fluxion.
+
+<TypographyFamiliesSection />
+
+## Font weights
+
+Font weight tokens define the semantic weight scale available to the system.
+
+<TypographyWeightsSection />
+
+## Type scale
+
+The semantic type scale defines the default relationship between font size and line height.
+
+<TypographyScaleSection />
+
+## Desktop heading presets
+
+Desktop presets combine semantic typography tokens into stable large-screen heading styles.
+
+<TypographyPresetSection viewport="desktop" />
+
+## Mobile heading presets
+
+Mobile presets adapt the heading system for compact screens.
+
+<TypographyPresetSection viewport="mobile" />
