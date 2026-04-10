@@ -3,7 +3,12 @@ title: Radius
 description: Fluxion radius tokens documented from tokens.json and resolved against Figma.
 ---
 
-import { RadiusDocSection, SourceOfTruthNotice } from '../../components/token-docs'
+import {
+  GuidanceGrid,
+  RadiusDocSection,
+  RadiusDocStatGrid,
+  SourceOfTruthNotice
+} from '../../components/token-docs'
 
 # Radius
 
@@ -15,11 +20,28 @@ that teams should prefer when building product surfaces and future components.
 
 <SourceOfTruthNotice />
 
-## What this page documents
+## Scope snapshot
 
-- primitive radius tokens promoted from `TailwindCSS V2`
-- semantic radius tokens promoted from `Theme V2`
-- visual previews to compare rounding steps quickly
+<RadiusDocStatGrid />
+
+## Consumption guidance
+
+<GuidanceGrid
+  items={[
+    {
+      title: 'Use semantic radius in product work',
+      body: 'Semantic radius should be the default public contract for components and surfaces. It keeps rounding choices consistent across the system.'
+    },
+    {
+      title: 'Use primitives to understand the scale',
+      body: 'Primitive radius values are useful as the underlying scale, but they should not become the first choice in day-to-day product decisions.'
+    },
+    {
+      title: 'Keep rounding intentional',
+      body: 'Radius should reinforce system consistency. Reusing the documented radius roles is usually better than introducing ad hoc rounding values.'
+    }
+  ]}
+/>
 
 ## How this page is organized
 

@@ -40,6 +40,12 @@ export type TokenSection<T> = {
   groups: TokenGroup<T>[]
 }
 
+export type DocStat = {
+  label: string
+  value: string
+  note: string
+}
+
 export type TypographyScaleItem = {
   name: string
   fontSize: ResolvedToken
@@ -517,6 +523,24 @@ export const colorDocSections: Record<ColorSectionId, TokenSection<ResolvedToken
   }
 }
 
+export const colorDocStats: DocStat[] = [
+  {
+    label: 'Primitive',
+    value: String(primitiveColorTokens.length),
+    note: 'Raw palette tokens promoted from TailwindCSS V2.'
+  },
+  {
+    label: 'Semantic',
+    value: String(semanticColorTokens.length),
+    note: 'Theme V2 role-based colors across light and dark.'
+  },
+  {
+    label: 'Modes',
+    value: String(modeColorTokens.length),
+    note: 'Resolved Mode V2 outputs for explicit theme consumption.'
+  }
+]
+
 export const spacingDocSections: Array<TokenSection<ResolvedToken>> = [
   {
     id: 'primitive-spacing',
@@ -615,6 +639,36 @@ export const spacingDocSections: Array<TokenSection<ResolvedToken>> = [
   }
 ]
 
+export const spacingDocStats: DocStat[] = [
+  {
+    label: 'Primitive',
+    value: String(
+      spacingDocSections
+        .find((section) => section.id === 'primitive-spacing')
+        ?.groups.reduce((total, group) => total + group.items.length, 0) ?? 0
+    ),
+    note: 'Base spacing intervals from TailwindCSS V2.'
+  },
+  {
+    label: 'Desktop',
+    value: String(
+      spacingDocSections
+        .find((section) => section.id === 'desktop-layout-spacing')
+        ?.groups.reduce((total, group) => total + group.items.length, 0) ?? 0
+    ),
+    note: 'Stable desktop layout spacing decisions from Custom V2.'
+  },
+  {
+    label: 'Mobile',
+    value: String(
+      spacingDocSections
+        .find((section) => section.id === 'mobile-layout-spacing')
+        ?.groups.reduce((total, group) => total + group.items.length, 0) ?? 0
+    ),
+    note: 'Compact-layout spacing decisions for mobile.'
+  }
+]
+
 export const radiusDocSections: Array<TokenSection<ResolvedToken>> = [
   {
     id: 'primitive-radius',
@@ -656,6 +710,27 @@ export const radiusDocSections: Array<TokenSection<ResolvedToken>> = [
   }
 ]
 
+export const radiusDocStats: DocStat[] = [
+  {
+    label: 'Primitive',
+    value: String(
+      radiusDocSections
+        .find((section) => section.id === 'primitive-radius')
+        ?.groups.reduce((total, group) => total + group.items.length, 0) ?? 0
+    ),
+    note: 'Raw radius values from none to fully rounded.'
+  },
+  {
+    label: 'Semantic',
+    value: String(
+      radiusDocSections
+        .find((section) => section.id === 'semantic-radius')
+        ?.groups.reduce((total, group) => total + group.items.length, 0) ?? 0
+    ),
+    note: 'Public rounding contract intended for system usage.'
+  }
+]
+
 export const typographyDocData = {
   families: getResolvedTokens(
     (token) =>
@@ -673,3 +748,28 @@ export const typographyDocData = {
   desktopPresets: buildTypographyPresetItems('desktop'),
   mobilePresets: buildTypographyPresetItems('mobile')
 }
+
+export const typographyDocStats: DocStat[] = [
+  {
+    label: 'Families',
+    value: String(typographyDocData.families.length),
+    note: 'Approved semantic font families.'
+  },
+  {
+    label: 'Weights',
+    value: String(typographyDocData.weights.length),
+    note: 'Semantic weight scale for implementation.'
+  },
+  {
+    label: 'Scale',
+    value: String(typographyDocData.scale.length),
+    note: 'Font size and line-height pairings.'
+  },
+  {
+    label: 'Presets',
+    value: String(
+      typographyDocData.desktopPresets.length + typographyDocData.mobilePresets.length
+    ),
+    note: 'Viewport-specific heading compositions from Custom V2.'
+  }
+]

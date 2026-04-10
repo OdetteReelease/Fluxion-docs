@@ -4,7 +4,9 @@ description: Fluxion typography tokens documented from tokens.json and resolved 
 ---
 
 import {
+  GuidanceGrid,
   SourceOfTruthNotice,
+  TypographyDocStatGrid,
   TypographyFamiliesSection,
   TypographyPresetSection,
   TypographyScaleSection,
@@ -21,12 +23,28 @@ and the stable desktop and mobile heading presets that Fluxion exposes from Figm
 
 <SourceOfTruthNotice />
 
-## What this page documents
+## Scope snapshot
 
-- font family tokens
-- font weight tokens
-- semantic type scale with font size and line height
-- custom heading presets for desktop and mobile
+<TypographyDocStatGrid />
+
+## Consumption guidance
+
+<GuidanceGrid
+  items={[
+    {
+      title: 'Use families and weights as the semantic base',
+      body: 'Font family and weight tokens define the approved typographic building blocks for Fluxion. They should be treated as system primitives for text styling.'
+    },
+    {
+      title: 'Use the scale for text styles',
+      body: 'The semantic type scale is the default relationship between font size and line height. Use it to build body text and supporting text consistently.'
+    },
+    {
+      title: 'Use presets for designed heading compositions',
+      body: 'Desktop and mobile heading presets capture stable product-facing combinations that should be reused when the design requires that specific heading behavior.'
+    }
+  ]}
+/>
 
 ## How this page is organized
 

@@ -1,10 +1,15 @@
 import type { CSSProperties } from 'react'
 import {
   colorDocSections,
+  colorDocStats,
   formatTokenValue,
   radiusDocSections,
+  radiusDocStats,
   spacingDocSections,
+  spacingDocStats,
   typographyDocData,
+  typographyDocStats,
+  type DocStat,
   type ColorSectionId,
   type ResolvedToken,
   type TokenLayer,
@@ -42,6 +47,37 @@ function TokenIdentity({ token }: { token: ResolvedToken }) {
 
 function TokenValuePill({ value }: { value: string }) {
   return <code className="token-value-pill">{value}</code>
+}
+
+export function DocStatGrid({ stats }: { stats: DocStat[] }) {
+  return (
+    <div className="docs-stat-grid" role="list">
+      {stats.map((stat) => (
+        <article className="docs-stat-card" key={stat.label} role="listitem">
+          <span className="docs-stat-label">{stat.label}</span>
+          <strong className="docs-stat-value">{stat.value}</strong>
+          <p className="docs-stat-note">{stat.note}</p>
+        </article>
+      ))}
+    </div>
+  )
+}
+
+export function GuidanceGrid({
+  items
+}: {
+  items: Array<{ title: string; body: string }>
+}) {
+  return (
+    <div className="docs-guidance-grid">
+      {items.map((item) => (
+        <article className="docs-guidance-card" key={item.title}>
+          <h3>{item.title}</h3>
+          <p>{item.body}</p>
+        </article>
+      ))}
+    </div>
+  )
 }
 
 function getColorSwatchStyle(value: string): CSSProperties {
@@ -226,6 +262,10 @@ export function ColorDocSection({ sectionId }: { sectionId: ColorSectionId }) {
   )
 }
 
+export function ColorDocStatGrid() {
+  return <DocStatGrid stats={colorDocStats} />
+}
+
 export function MeasurementDocSection({
   sectionId
 }: {
@@ -250,6 +290,10 @@ export function MeasurementDocSection({
       ))}
     </div>
   )
+}
+
+export function SpacingDocStatGrid() {
+  return <DocStatGrid stats={spacingDocStats} />
 }
 
 export function RadiusDocSection({
@@ -278,6 +322,10 @@ export function RadiusDocSection({
   )
 }
 
+export function RadiusDocStatGrid() {
+  return <DocStatGrid stats={radiusDocStats} />
+}
+
 export function TypographyFamiliesSection() {
   return (
     <div className="docs-token-section">
@@ -301,6 +349,10 @@ export function TypographyFamiliesSection() {
       </div>
     </div>
   )
+}
+
+export function TypographyDocStatGrid() {
+  return <DocStatGrid stats={typographyDocStats} />
 }
 
 export function TypographyWeightsSection() {

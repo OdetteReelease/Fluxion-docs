@@ -3,7 +3,7 @@ title: Foundations
 description: Core Fluxion foundations documented from Figma.
 ---
 
-import { SourceOfTruthNotice } from '../../components/token-docs'
+import { GuidanceGrid, SourceOfTruthNotice } from '../../components/token-docs'
 
 # Foundations
 
@@ -15,6 +15,25 @@ source, and organized so designers and developers can read the system through th
 same structure.
 
 <SourceOfTruthNotice />
+
+## How to read Foundations
+
+<GuidanceGrid
+  items={[
+    {
+      title: 'Start with the right layer',
+      body: 'Read primitives as the raw scale, semantic tokens as intent, modes as explicit theme outputs and custom tokens as stable product-facing decisions.'
+    },
+    {
+      title: 'Use canonicalPath publicly',
+      body: 'canonicalPath is the public reference used in documentation and code-facing material, but it should always stay paired with figmaName for traceability.'
+    },
+    {
+      title: 'Treat Foundations as the base contract',
+      body: 'Colors, spacing, radius and typography define the shared token model that future component pages will build on.'
+    }
+  ]}
+/>
 
 ## What foundations cover
 

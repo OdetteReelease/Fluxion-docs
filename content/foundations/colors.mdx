@@ -3,7 +3,12 @@ title: Colors
 description: Fluxion color tokens documented from tokens.json and resolved against Figma.
 ---
 
-import { ColorDocSection, SourceOfTruthNotice } from '../../components/token-docs'
+import {
+  ColorDocSection,
+  ColorDocStatGrid,
+  GuidanceGrid,
+  SourceOfTruthNotice
+} from '../../components/token-docs'
 
 # Colors
 
@@ -16,12 +21,28 @@ help developers consume the same model through stable canonical paths.
 
 <SourceOfTruthNotice />
 
-## What this page documents
+## Scope snapshot
 
-- primitive colors from `TailwindCSS V2`
-- semantic colors from `Theme V2`
-- mode-resolved colors from `Mode V2`
-- visible pairing of `canonicalPath`, `figmaName` and `layer` for every token
+<ColorDocStatGrid />
+
+## Consumption guidance
+
+<GuidanceGrid
+  items={[
+    {
+      title: 'Use primitives for palette references',
+      body: 'Primitive colors are the raw palette. They are useful for understanding the available spectrum, but product work should usually move up into semantic or mode layers.'
+    },
+    {
+      title: 'Use semantic colors for system intent',
+      body: 'Semantic colors are the most useful layer for design and documentation because they describe purpose: surface, foreground, border, brand, status and more.'
+    },
+    {
+      title: 'Use mode-resolved colors for explicit implementation',
+      body: 'Mode tokens expose the resolved light and dark outputs. Use them when implementation needs an explicit theme value rather than a role-level semantic token.'
+    }
+  ]}
+/>
 
 ## How this page is organized
 

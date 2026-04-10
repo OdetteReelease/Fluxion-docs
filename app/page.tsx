@@ -1,23 +1,38 @@
 import Link from 'next/link'
 
-const audienceCards = [
+const workflowCards = [
   {
     kicker: 'For designers',
-    title: 'Work from Figma first, then use docs to validate intent and usage.',
-    copy:
-      'Use Fluxion Docs to understand which token layer should be used, how naming is exposed publicly, and which foundations are already stable enough to hand off.'
+    title: 'Start in Figma, then use Fluxion Docs to validate what is stable and public.',
+    summary:
+      'Design work should begin from the source system in Figma. The docs help you understand which layer a token belongs to, how it is exposed publicly and what should be handed off as a stable system reference.',
+    points: [
+      'Use semantic and mode tokens for product decisions before reaching for raw primitives.',
+      'Use documentation to confirm canonical naming without losing the original Figma variable reference.',
+      'Use the public docs to align handoff language with development.'
+    ]
   },
   {
     kicker: 'For developers',
-    title: 'Build against canonical paths while keeping the original Figma name visible.',
-    copy:
-      'Use canonicalPath as the public reference for implementation and documentation. Always keep figmaName visible so design and code stay aligned to the same source.'
+    title: 'Build from canonical paths while keeping the original Figma token visible.',
+    summary:
+      'Engineering should consume the public documentation layer through canonicalPath while preserving figmaName as the trace back to source. This keeps implementation stable without disconnecting code from design.',
+    points: [
+      'Use canonicalPath as the code-facing reference in documentation and implementation notes.',
+      'Keep figmaName visible so any token can be traced back to the Figma file without guesswork.',
+      'Use semantic and mode-resolved layers for product work instead of hardcoding raw values.'
+    ]
   },
   {
     kicker: 'For teams',
-    title: 'Use one shared contract for tokens, naming and future component documentation.',
-    copy:
-      'Fluxion Docs is the public interpretation layer for the system. It turns Figma token structure into a predictable surface that can scale across design, engineering and content.'
+    title: 'Use Fluxion as the shared interpretation layer between design, code and content.',
+    summary:
+      'Fluxion Docs is not a second source of truth. It is the public interpretation layer that makes the system readable, scalable and easier to govern across functions.',
+    points: [
+      'Figma remains authoritative for variable names, collections, modes and values.',
+      'The docs define the public model, grouping and editorial contract for the system.',
+      'Components can be added later without changing the navigation or naming model.'
+    ]
   }
 ]
 
@@ -26,19 +41,19 @@ const namingCards = [
     label: 'Figma',
     title: 'Source of truth',
     copy:
-      'Figma defines the original variable names, collections, modes and values. The docs should never replace that authority.'
+      'Figma defines the original variable names, collections, modes and values. Fluxion Docs should document that system, not fork it.'
   },
   {
     label: 'canonicalPath',
     title: 'Public system path',
     copy:
-      'canonicalPath is the stable documentation and developer-facing path used to talk about tokens in Fluxion.'
+      'canonicalPath is the stable public path used in documentation and code-facing references. It gives the system a predictable language outside the Figma file.'
   },
   {
     label: 'figmaName',
     title: 'Original variable name',
     copy:
-      'figmaName preserves the original Figma variable reference so designers and developers can map the public docs back to the file without guesswork.'
+      'figmaName preserves the original variable reference from Figma so every documented token can be traced back to its source.'
   }
 ]
 
@@ -47,13 +62,13 @@ const architectureCards = [
     step: '01',
     title: 'Primitives',
     copy:
-      'Raw values and foundational scales promoted from TailwindCSS V2 into the Fluxion public model.'
+      'Raw values and foundational scales promoted from TailwindCSS V2 into the public Fluxion model.'
   },
   {
     step: '02',
     title: 'Semantic',
     copy:
-      'Theme V2 tokens that describe intent: surfaces, foreground, radius, typography and other system-facing roles.'
+      'Theme V2 tokens that describe intent: surfaces, foreground, radius, typography and other system roles.'
   },
   {
     step: '03',
@@ -65,7 +80,7 @@ const architectureCards = [
     step: '04',
     title: 'Custom',
     copy:
-      'Stable product-facing tokens from Custom V2, used only when they represent durable, documentable decisions.'
+      'Stable product-facing decisions from Custom V2, documented only when they are durable enough to be public system tokens.'
   }
 ]
 
@@ -75,11 +90,12 @@ export default function HomePage() {
       <section className="home-hero">
         <div className="home-intro">
           <p className="eyebrow">Fluxion Design System</p>
-          <h1>Fluxion documents the system that already lives in Figma.</h1>
+          <h1>Fluxion is the public documentation layer for the system defined in Figma.</h1>
           <p className="lead">
-            Fluxion is the public documentation layer for the design system. It is
-            built to help design and development teams work from a shared token
-            model without creating a second source of truth.
+            Fluxion turns the current design system into a readable, scalable
+            contract for design and development. Figma remains the source of
+            truth. The docs exist to explain the system, expose stable public
+            naming and make token usage easier to understand across teams.
           </p>
 
           <div className="home-actions">
@@ -103,9 +119,9 @@ export default function HomePage() {
             <span className="home-panel-label">System model</span>
             <h2>primitives → semantic → modes → custom</h2>
             <p>
-              Fluxion is documented as a layered system so teams can distinguish
-              raw values, meaning, theme resolution and stable product-specific
-              decisions.
+              Fluxion documents the token system as a layered model so teams can
+              separate raw values, intent, theme resolution and stable
+              product-facing decisions.
             </p>
           </div>
 
@@ -123,12 +139,17 @@ export default function HomePage() {
         </aside>
       </section>
 
-      <section className="home-grid" aria-label="Who Fluxion is for">
-        {audienceCards.map((card) => (
-          <article className="home-card" key={card.title}>
+      <section className="home-grid" aria-label="How to use Fluxion">
+        {workflowCards.map((card) => (
+          <article className="home-card home-card-expanded" key={card.title}>
             <p className="home-card-kicker">{card.kicker}</p>
             <h2>{card.title}</h2>
-            <p>{card.copy}</p>
+            <p>{card.summary}</p>
+            <ul className="home-card-list">
+              {card.points.map((point) => (
+                <li key={point}>{point}</li>
+              ))}
+            </ul>
           </article>
         ))}
       </section>
@@ -138,9 +159,9 @@ export default function HomePage() {
           <p className="home-card-kicker">Naming contract</p>
           <h2>Three references, one shared system language.</h2>
           <p>
-            Fluxion keeps the documentation layer explicit: what stays in Figma,
-            what becomes public naming, and how both references are shown together
-            on every token page.
+            Fluxion makes the naming model explicit so teams can understand what
+            stays in Figma, what becomes public naming and how both references are
+            shown together throughout the documentation.
           </p>
           <div className="home-mini-grid home-mini-grid-3">
             {namingCards.map((card) => (
@@ -157,36 +178,36 @@ export default function HomePage() {
           <p className="home-card-kicker">Documentation architecture</p>
           <h2>Foundations are live. Components are prepared as the next layer.</h2>
           <p>
-            The current site documents colors, spacing, radius and typography as
-            the core token foundations. The `Components` section is already
-            prepared so the documentation can grow without changing the system
-            structure.
+            Fluxion currently documents colors, spacing, radius and typography as
+            the public foundations of the system. The `Components` section is
+            already scaffolded so the site can grow without changing navigation,
+            editorial structure or naming rules.
           </p>
           <div className="docs-overview-grid docs-overview-grid-compact">
             <Link className="docs-overview-card" href="/foundations/colors">
               <span>Foundations</span>
               <strong>Colors</strong>
-              <p>Primitive, semantic and mode-resolved color tokens.</p>
+              <p>Primitive palette, semantic roles and mode-resolved outputs.</p>
             </Link>
             <Link className="docs-overview-card" href="/foundations/spacing">
               <span>Foundations</span>
               <strong>Spacing</strong>
-              <p>Primitive scale plus product-facing layout spacing.</p>
+              <p>Primitive intervals plus stable desktop and mobile layout spacing.</p>
             </Link>
             <Link className="docs-overview-card" href="/foundations/radius">
               <span>Foundations</span>
               <strong>Radius</strong>
-              <p>Primitive and semantic rounding tokens.</p>
+              <p>Primitive radius scale and semantic rounding roles.</p>
             </Link>
             <Link className="docs-overview-card" href="/foundations/typography">
               <span>Foundations</span>
               <strong>Typography</strong>
-              <p>Families, weights, type scale and heading presets.</p>
+              <p>Families, weights, scale and heading presets.</p>
             </Link>
             <Link className="docs-overview-card docs-overview-card-muted" href="/components">
               <span>Prepared next</span>
               <strong>Components</strong>
-              <p>Section scaffolded for future component documentation.</p>
+              <p>Scaffolded for future component documentation and guidance.</p>
             </Link>
           </div>
         </article>

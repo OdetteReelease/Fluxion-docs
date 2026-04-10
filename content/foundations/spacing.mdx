@@ -3,7 +3,12 @@ title: Spacing
 description: Fluxion spacing tokens documented from tokens.json and resolved against Figma.
 ---
 
-import { MeasurementDocSection, SourceOfTruthNotice } from '../../components/token-docs'
+import {
+  GuidanceGrid,
+  MeasurementDocSection,
+  SourceOfTruthNotice,
+  SpacingDocStatGrid
+} from '../../components/token-docs'
 
 # Spacing
 
@@ -15,11 +20,28 @@ Fluxion exposes publicly for desktop and mobile product work.
 
 <SourceOfTruthNotice />
 
-## What this page documents
+## Scope snapshot
 
-- primitive spacing tokens promoted from `TailwindCSS V2`
-- product-facing layout tokens promoted from `Custom V2`
-- visual previews that make spacing steps legible at a glance
+<SpacingDocStatGrid />
+
+## Consumption guidance
+
+<GuidanceGrid
+  items={[
+    {
+      title: 'Use primitive spacing to understand the base scale',
+      body: 'Primitive spacing is the reference scale behind the system. It explains available intervals, but product-facing layout decisions should not stop at the primitive layer.'
+    },
+    {
+      title: 'Use custom layout tokens for page rhythm',
+      body: 'Desktop and mobile layout tokens are the public spacing decisions that should guide container padding, section rhythm and title spacing.'
+    },
+    {
+      title: 'Keep viewport-specific spacing separate',
+      body: 'Desktop and mobile spacing are documented independently because they solve different layout conditions. Avoid treating them as interchangeable.'
+    }
+  ]}
+/>
 
 ## How this page is organized
 
